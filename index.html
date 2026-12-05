@@ -366,13 +366,6 @@
       line-height: 1.45;
     }
 
-    .privacy-note {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 18px;
-      line-height: 1.45;
-    }
-
     .btn-primary {
       width: 100%;
       appearance: none;
@@ -781,10 +774,6 @@
               </svg>
             </div>
 
-            <p class="privacy-note" id="privacyHint">
-              Vérifie que personne ne regarde ton écran avant d'ouvrir.
-            </p>
-
             <div class="unwrapping-box" id="unwrapBox">
               Ouverture du ruban...
             </div>
@@ -823,7 +812,6 @@
       const demoArea = document.getElementById("demoArea");
       const demoBtn = document.getElementById("demoBtn");
       const giftStage = document.getElementById("giftStage");
-      const privacyHint = document.getElementById("privacyHint");
       const unwrapBox = document.getElementById("unwrapBox");
       const revealTicket = document.getElementById("revealTicket");
       const receiverNameEl = document.getElementById("receiverName");
@@ -1559,7 +1547,6 @@
         giftStage.classList.add("shaking");
 
         revealBtn.classList.add("hidden");
-        privacyHint.classList.add("hidden");
         unwrapBox.classList.add("visible");
         unwrapBox.textContent = unwrapSteps[0];
         playTone(392, 0, 0.08, "triangle", 0.05);
@@ -1598,7 +1585,6 @@
         hideBtn.classList.add("hidden");
         giftStage.classList.remove("hidden", "opened", "shaking");
         revealBtn.classList.remove("hidden");
-        privacyHint.classList.remove("hidden");
       }
 
       revealBtn.addEventListener("click", triggerReveal);
@@ -1626,8 +1612,6 @@
         }
         titleEl.textContent = "Salut " + data.g + ",";
         subtitleEl.textContent = "Ton tirage Secret Santa est prêt.";
-        privacyHint.textContent =
-          "Ce paquet est pour " + data.g + ". Vérifie que personne ne regarde ton écran avant d'ouvrir.";
         receiverNameEl.textContent = data.r;
 
         if (data.n) {
