@@ -76,14 +76,13 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 86px;
+      height: clamp(54px, 12vw, 82px);
       overflow: hidden;
     }
 
     .garland svg {
       width: 100%;
-      min-width: 780px;
-      height: 86px;
+      height: 100%;
       display: block;
     }
 
@@ -101,12 +100,17 @@
       50% { opacity: 1; filter: brightness(1.45) drop-shadow(0 0 8px currentColor); }
     }
 
-    .ornaments-layer {
+    .ornament-side {
       position: absolute;
       top: 0;
-      left: 0;
-      width: 100%;
-      height: 300px;
+      width: clamp(78px, 21vw, 150px);
+      height: clamp(140px, 34vw, 250px);
+    }
+    .ornament-left {
+      left: max(2px, env(safe-area-inset-left));
+    }
+    .ornament-right {
+      right: max(2px, env(safe-area-inset-right));
     }
 
     .sway {
@@ -130,12 +134,11 @@
       bottom: -2px;
       left: 0;
       width: 100%;
-      height: 175px;
+      height: clamp(105px, 21vh, 170px);
     }
 
     .forest-bottom svg {
       width: 100%;
-      min-width: 720px;
       height: 100%;
       display: block;
     }
@@ -149,20 +152,24 @@
       z-index: 3;
     }
 
-    /* Scène centrale */
+    /* Scène centrale mobile-first */
     .stage {
       position: relative;
       z-index: 4;
       min-height: 100dvh;
       display: grid;
       place-items: center;
-      padding: 74px 16px 36px;
+      padding:
+        max(58px, calc(env(safe-area-inset-top) + 46px))
+        max(14px, env(safe-area-inset-right))
+        max(24px, calc(env(safe-area-inset-bottom) + 16px))
+        max(14px, env(safe-area-inset-left));
       perspective: 1100px;
     }
 
     .card-shell {
       width: 100%;
-      max-width: 450px;
+      max-width: 430px;
       transform-style: preserve-3d;
       transition: transform 0.16s ease-out;
     }
@@ -174,53 +181,60 @@
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(242, 201, 108, 0.2);
-      border-radius: 26px;
-      padding: 32px 26px 28px;
+      border-radius: 22px;
+      padding: 24px 18px 22px;
       box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.1);
       text-align: center;
     }
 
+    @media (min-width: 480px) {
+      .keepsake-card {
+        border-radius: 26px;
+        padding: 32px 26px 28px;
+      }
+    }
+
     .event-title {
       display: inline-block;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--gold);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     h1 {
-      margin: 0 0 8px;
+      margin: 0 0 6px;
       font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
-      font-size: clamp(1.85rem, 6vw, 2.3rem);
+      font-size: clamp(1.65rem, 6.5vw, 2.25rem);
       font-weight: 700;
       line-height: 1.15;
       color: var(--text);
     }
 
     .subtitle {
-      margin: 0 auto 14px;
-      max-width: 34ch;
-      font-size: 0.96rem;
-      line-height: 1.5;
+      margin: 0 auto 12px;
+      max-width: 32ch;
+      font-size: 0.94rem;
+      line-height: 1.45;
       color: var(--muted);
     }
 
     .countdown-pill {
       display: inline-block;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       padding: 4px 12px;
       border-radius: 999px;
       background: rgba(245, 200, 92, 0.12);
       color: var(--gold);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
     }
 
     /* Coffret cadeau tactile */
     .gift-stage {
-      margin: 6px auto 18px;
-      width: 170px;
-      height: 170px;
+      margin: 4px auto 14px;
+      width: clamp(132px, 36vw, 166px);
+      height: clamp(132px, 36vw, 166px);
       display: grid;
       place-items: center;
       cursor: pointer;
@@ -230,8 +244,8 @@
 
     .gift-shadow {
       position: absolute;
-      width: 148px;
-      height: 148px;
+      width: 88%;
+      height: 88%;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(245, 200, 92, 0.36), transparent 68%);
       animation: pulseGlow 2.4s ease-in-out infinite;
@@ -243,8 +257,8 @@
     }
 
     .gift-svg {
-      width: 144px;
-      height: 144px;
+      width: 85%;
+      height: 85%;
       position: relative;
       z-index: 2;
       filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.45));
@@ -409,6 +423,59 @@
       display: none !important;
     }
 
+    /* Écran d'entrée obligatoire pour débloquer le son sur mobile */
+    .entry-gate {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(242, 201, 108, 0.24);
+      border-radius: 24px;
+      padding: 32px 22px 26px;
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      text-align: center;
+      animation: gateIn 0.35s ease-out;
+    }
+
+    @keyframes gateIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .entry-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(245, 200, 92, 0.14);
+      color: var(--gold);
+    }
+
+    .entry-title {
+      margin: 0 0 8px;
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+      font-size: clamp(1.7rem, 6.5vw, 2.15rem);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .entry-sub {
+      margin: 0 auto 22px;
+      max-width: 28ch;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .btn-entry {
+      padding: 18px 22px;
+      font-size: 1.1rem;
+      border-radius: 16px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .bulb, .star-twinkle, .sway, .sway-slow, .gift-svg {
         animation: none !important;
@@ -480,44 +547,21 @@
 </head>
 <body>
   <div class="bg-decor" aria-hidden="true">
-    <svg class="sky-stars" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
-      <circle class="star-twinkle" cx="95" cy="120" r="2.2" fill="#fff4cc" />
-      <circle class="star-twinkle" cx="215" cy="195" r="1.6" fill="#ffffff" />
-      <circle class="star-twinkle" cx="340" cy="110" r="2.5" fill="#f5c85c" />
-      <circle class="star-twinkle" cx="480" cy="150" r="1.8" fill="#ffffff" />
-      <circle class="star-twinkle" cx="620" cy="105" r="2.2" fill="#fff4cc" />
-      <circle class="star-twinkle" cx="760" cy="175" r="1.7" fill="#ffffff" />
-      <circle class="star-twinkle" cx="890" cy="125" r="2.6" fill="#f5c85c" />
-      <circle class="star-twinkle" cx="1040" cy="190" r="2" fill="#fff4cc" />
-      <circle class="star-twinkle" cx="1140" cy="115" r="1.8" fill="#ffffff" />
-      <path class="star-twinkle" d="M160 280 L163 288 L171 291 L163 294 L160 302 L157 294 L149 291 L157 288 Z" fill="#f5c85c" />
-      <path class="star-twinkle" d="M1030 295 L1033 303 L1041 306 L1033 309 L1030 317 L1027 309 L1019 306 L1027 303 Z" fill="#f5c85c" />
-      <path class="star-twinkle" d="M295 390 L297 396 L303 398 L297 400 L295 406 L293 400 L287 398 L293 396 Z" fill="#fff4cc" />
-      <path class="star-twinkle" d="M925 415 L927 421 L933 423 L927 425 L925 431 L923 425 L917 423 L923 421 Z" fill="#fff4cc" />
+    <svg class="sky-stars" viewBox="0 0 440 680" preserveAspectRatio="xMidYMid slice">
+      <circle class="star-twinkle" cx="42" cy="95" r="2" fill="#fff4cc" />
+      <circle class="star-twinkle" cx="128" cy="142" r="1.6" fill="#ffffff" />
+      <circle class="star-twinkle" cx="220" cy="86" r="2.2" fill="#f5c85c" />
+      <circle class="star-twinkle" cx="315" cy="134" r="1.7" fill="#ffffff" />
+      <circle class="star-twinkle" cx="395" cy="92" r="2.1" fill="#fff4cc" />
+      <circle class="star-twinkle" cx="68" cy="245" r="1.8" fill="#ffffff" />
+      <circle class="star-twinkle" cx="368" cy="260" r="2" fill="#f5c85c" />
+      <circle class="star-twinkle" cx="55" cy="430" r="1.6" fill="#fff4cc" />
+      <circle class="star-twinkle" cx="385" cy="450" r="1.8" fill="#ffffff" />
+      <path class="star-twinkle" d="M88 188 L90 194 L96 196 L90 198 L88 204 L86 198 L80 196 L86 194 Z" fill="#f5c85c" />
+      <path class="star-twinkle" d="M352 192 L354 198 L360 200 L354 202 L352 208 L350 202 L344 200 L350 198 Z" fill="#f5c85c" />
     </svg>
 
-    <svg class="ornaments-layer" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMin slice">
-      <g class="sway">
-        <line x1="88" y1="0" x2="88" y2="112" stroke="rgba(245,200,92,0.55)" stroke-width="1.5" />
-        <rect x="82" y="108" width="12" height="7" rx="2" fill="#f5c85c" />
-        <circle cx="88" cy="134" r="20" fill="url(#ornRed)" stroke="rgba(255,243,196,0.45)" stroke-width="1.2" />
-        <path d="M75 128 Q88 140 101 128" fill="none" stroke="#f5c85c" stroke-width="2" />
-      </g>
-      <g class="sway-slow">
-        <line x1="162" y1="0" x2="162" y2="74" stroke="rgba(245,200,92,0.45)" stroke-width="1.2" />
-        <path d="M162 72 L166 83 L177 84 L168 91 L171 102 L162 96 L153 102 L156 91 L147 84 L158 83 Z" fill="#f5c85c" />
-      </g>
-      <g class="sway-slow">
-        <line x1="1038" y1="0" x2="1038" y2="82" stroke="rgba(245,200,92,0.45)" stroke-width="1.2" />
-        <rect x="1033" y="79" width="10" height="6" rx="2" fill="#f5c85c" />
-        <circle cx="1038" cy="100" r="16" fill="url(#ornGold)" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" />
-      </g>
-      <g class="sway">
-        <line x1="1112" y1="0" x2="1112" y2="124" stroke="rgba(245,200,92,0.55)" stroke-width="1.5" />
-        <rect x="1106" y="120" width="12" height="7" rx="2" fill="#f5c85c" />
-        <circle cx="1112" cy="146" r="21" fill="url(#ornGreen)" stroke="rgba(245,200,92,0.5)" stroke-width="1.2" />
-        <path d="M1098 143 Q1112 155 1126 143" fill="none" stroke="#f5c85c" stroke-width="2" />
-      </g>
+    <svg width="0" height="0" style="position:absolute">
       <defs>
         <radialGradient id="ornRed" cx="35%" cy="30%">
           <stop offset="0%" stop-color="#ff7a70" />
@@ -537,49 +581,69 @@
       </defs>
     </svg>
 
+    <svg class="ornament-side ornament-left" viewBox="0 0 120 210" preserveAspectRatio="xMinYMin meet">
+      <g class="sway">
+        <line x1="34" y1="0" x2="34" y2="86" stroke="rgba(245,200,92,0.55)" stroke-width="1.5" />
+        <rect x="29" y="82" width="10" height="6" rx="2" fill="#f5c85c" />
+        <circle cx="34" cy="105" r="17" fill="url(#ornRed)" stroke="rgba(255,243,196,0.45)" stroke-width="1.2" />
+        <path d="M23 100 Q34 110 45 100" fill="none" stroke="#f5c85c" stroke-width="1.8" />
+      </g>
+      <g class="sway-slow">
+        <line x1="82" y1="0" x2="82" y2="54" stroke="rgba(245,200,92,0.45)" stroke-width="1.2" />
+        <path d="M82 52 L85 61 L94 62 L87 68 L89 77 L82 72 L75 77 L77 68 L70 62 L79 61 Z" fill="#f5c85c" />
+      </g>
+    </svg>
+
+    <svg class="ornament-side ornament-right" viewBox="0 0 120 210" preserveAspectRatio="xMaxYMin meet">
+      <g class="sway-slow">
+        <line x1="36" y1="0" x2="36" y2="62" stroke="rgba(245,200,92,0.45)" stroke-width="1.2" />
+        <rect x="32" y="59" width="8" height="5" rx="2" fill="#f5c85c" />
+        <circle cx="36" cy="77" r="13" fill="url(#ornGold)" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" />
+      </g>
+      <g class="sway">
+        <line x1="86" y1="0" x2="86" y2="94" stroke="rgba(245,200,92,0.55)" stroke-width="1.5" />
+        <rect x="81" y="90" width="10" height="6" rx="2" fill="#f5c85c" />
+        <circle cx="86" cy="113" r="17" fill="url(#ornGreen)" stroke="rgba(245,200,92,0.5)" stroke-width="1.2" />
+        <path d="M75 110 Q86 120 97 110" fill="none" stroke="#f5c85c" stroke-width="1.8" />
+      </g>
+    </svg>
+
     <div class="garland">
-      <svg viewBox="0 0 1200 86" preserveAspectRatio="none">
-        <path d="M0,10 Q150,48 300,14 T600,16 T900,14 T1200,12" fill="none" stroke="#144431" stroke-width="14" stroke-linecap="round" opacity="0.92" />
-        <path d="M0,10 Q150,48 300,14 T600,16 T900,14 T1200,12" fill="none" stroke="#1f664a" stroke-width="6" stroke-dasharray="4 10" stroke-linecap="round" />
-        <path d="M0,12 Q150,50 300,16 T600,18 T900,16 T1200,14" fill="none" stroke="rgba(245,200,92,0.45)" stroke-width="1.8" />
-        <circle class="bulb" cx="65" cy="24" r="6.5" fill="#f5c85c" color="#f5c85c" />
-        <circle class="bulb" cx="155" cy="31" r="6.5" fill="#ef4444" color="#ef4444" />
-        <circle class="bulb" cx="250" cy="22" r="6.5" fill="#34d399" color="#34d399" />
-        <circle class="bulb" cx="355" cy="18" r="6.5" fill="#f5c85c" color="#f5c85c" />
-        <circle class="bulb" cx="460" cy="28" r="6.5" fill="#60a5fa" color="#60a5fa" />
-        <circle class="bulb" cx="565" cy="20" r="6.5" fill="#ef4444" color="#ef4444" />
-        <circle class="bulb" cx="670" cy="18" r="6.5" fill="#34d399" color="#34d399" />
-        <circle class="bulb" cx="775" cy="26" r="6.5" fill="#f5c85c" color="#f5c85c" />
-        <circle class="bulb" cx="880" cy="18" r="6.5" fill="#ef4444" color="#ef4444" />
-        <circle class="bulb" cx="985" cy="22" r="6.5" fill="#60a5fa" color="#60a5fa" />
-        <circle class="bulb" cx="1090" cy="26" r="6.5" fill="#34d399" color="#34d399" />
-        <circle class="bulb" cx="1165" cy="18" r="6.5" fill="#f5c85c" color="#f5c85c" />
+      <svg viewBox="0 0 480 72" preserveAspectRatio="none">
+        <path d="M0,10 Q120,44 240,14 T480,12" fill="none" stroke="#144431" stroke-width="12" stroke-linecap="round" opacity="0.92" />
+        <path d="M0,10 Q120,44 240,14 T480,12" fill="none" stroke="#1f664a" stroke-width="5" stroke-dasharray="4 8" stroke-linecap="round" />
+        <path d="M0,12 Q120,46 240,16 T480,14" fill="none" stroke="rgba(245,200,92,0.45)" stroke-width="1.5" />
+        <circle class="bulb" cx="38" cy="22" r="5" fill="#f5c85c" color="#f5c85c" />
+        <circle class="bulb" cx="98" cy="28" r="5" fill="#ef4444" color="#ef4444" />
+        <circle class="bulb" cx="162" cy="26" r="5" fill="#34d399" color="#34d399" />
+        <circle class="bulb" cx="228" cy="17" r="5" fill="#f5c85c" color="#f5c85c" />
+        <circle class="bulb" cx="294" cy="16" r="5" fill="#60a5fa" color="#60a5fa" />
+        <circle class="bulb" cx="358" cy="24" r="5" fill="#ef4444" color="#ef4444" />
+        <circle class="bulb" cx="422" cy="22" r="5" fill="#34d399" color="#34d399" />
       </svg>
     </div>
 
     <div class="forest-bottom">
-      <svg viewBox="0 0 1200 175" preserveAspectRatio="none">
-        <path d="M0,175 L0,120 Q180,88 380,124 T780,116 T1200,126 L1200,175 Z" fill="rgba(16, 48, 36, 0.85)" />
+      <svg viewBox="0 0 480 140" preserveAspectRatio="xMidYMax slice">
+        <path d="M0,140 L0,96 Q120,72 240,98 T480,96 L480,140 Z" fill="rgba(16, 48, 36, 0.85)" />
         <g fill="#0a241a">
-          <polygon points="45,158 72,84 99,158" />
-          <polygon points="36,158 72,104 108,158" />
-          <polygon points="122,163 156,66 190,163" />
-          <polygon points="112,163 156,96 200,163" />
-          <polygon points="212,163 236,104 260,163" />
-          <polygon points="315,168 342,94 369,168" />
-          <polygon points="845,168 874,92 903,168" />
-          <polygon points="945,163 972,102 999,163" />
-          <polygon points="1015,163 1052,62 1089,163" />
-          <polygon points="1004,163 1052,94 1100,163" />
-          <polygon points="1108,161 1140,82 1172,161" />
+          <polygon points="18,130 42,64 66,130" />
+          <polygon points="10,130 42,84 74,130" />
+          <polygon points="82,134 112,50 142,134" />
+          <polygon points="72,134 112,76 152,134" />
+          <polygon points="164,136 186,82 208,136" />
+          <polygon points="274,136 296,80 318,136" />
+          <polygon points="340,134 370,52 400,134" />
+          <polygon points="330,134 370,78 410,134" />
+          <polygon points="414,132 440,66 466,132" />
         </g>
-        <circle class="bulb" cx="156" cy="66" r="3.5" fill="#f5c85c" color="#f5c85c" />
-        <circle class="bulb" cx="148" cy="114" r="2.2" fill="#ef4444" color="#ef4444" />
-        <circle class="bulb" cx="166" cy="130" r="2.2" fill="#f5c85c" color="#f5c85c" />
-        <circle class="bulb" cx="1052" cy="62" r="3.5" fill="#f5c85c" color="#f5c85c" />
-        <circle class="bulb" cx="1042" cy="110" r="2.2" fill="#34d399" color="#34d399" />
-        <circle class="bulb" cx="1062" cy="128" r="2.2" fill="#ef4444" color="#ef4444" />
-        <path d="M0,175 L0,152 Q220,130 480,156 T940,148 T1200,156 L1200,175 Z" fill="rgba(235, 245, 240, 0.14)" />
+        <circle class="bulb" cx="112" cy="50" r="3" fill="#f5c85c" color="#f5c85c" />
+        <circle class="bulb" cx="104" cy="92" r="2" fill="#ef4444" color="#ef4444" />
+        <circle class="bulb" cx="120" cy="106" r="2" fill="#f5c85c" color="#f5c85c" />
+        <circle class="bulb" cx="370" cy="52" r="3" fill="#f5c85c" color="#f5c85c" />
+        <circle class="bulb" cx="362" cy="94" r="2" fill="#34d399" color="#34d399" />
+        <circle class="bulb" cx="378" cy="108" r="2" fill="#ef4444" color="#ef4444" />
+        <path d="M0,140 L0,120 Q120,104 240,124 T480,122 L480,140 Z" fill="rgba(235, 245, 240, 0.14)" />
       </svg>
     </div>
   </div>
@@ -662,7 +726,22 @@
   </div>
 
   <main class="stage">
-    <div class="card-shell" id="cardShell">
+    <section class="entry-gate" id="entryGate">
+      <div class="entry-icon" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </div>
+      <h2 class="entry-title" id="entryTitle">Secret Santa</h2>
+      <p class="entry-sub" id="entrySub">Monte le son de ton téléphone puis appuie ci-dessous pour entrer.</p>
+      <button type="button" class="btn-primary btn-entry" id="enterBtn">
+        Activer le son et entrer
+      </button>
+    </section>
+
+    <div class="card-shell hidden" id="cardShell">
       <section class="keepsake-card">
           <div class="event-title" id="eventBadgeText">Secret Santa</div>
           <h1 id="title">Tirage au sort</h1>
@@ -752,6 +831,10 @@
       const revealBtn = document.getElementById("revealBtn");
       const hideBtn = document.getElementById("hideBtn");
       const cardShell = document.getElementById("cardShell");
+      const entryGate = document.getElementById("entryGate");
+      const entryTitle = document.getElementById("entryTitle");
+      const entrySub = document.getElementById("entrySub");
+      const enterBtn = document.getElementById("enterBtn");
       const screamerOverlay = document.getElementById("screamerOverlay");
 
       function b64UrlToBytes(str) {
@@ -1005,6 +1088,8 @@
         }, 120);
       }
 
+      let audioUnlocked = false;
+
       function ensureAudio() {
         if (!audioCtx) {
           const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -1044,9 +1129,30 @@
             }
           }).catch(() => {});
         }
+        if (audioCtx && !audioUnlocked && audioCtx.state === "running") {
+          audioUnlocked = true;
+        }
+      }
+
+      function unlockMobileAudio() {
+        if (audioUnlocked && audioCtx && audioCtx.state === "running") return;
+        ensureAudio();
+        if (!audioCtx) return;
+        try {
+          const silent = audioCtx.createBuffer(1, 1, 22050);
+          const src = audioCtx.createBufferSource();
+          src.buffer = silent;
+          src.connect(audioCtx.destination);
+          src.start(0);
+          if (audioCtx.state === "running") audioUnlocked = true;
+        } catch (_) {}
       }
 
       ensureAudio();
+
+      ["touchstart", "touchend", "pointerdown", "click", "keydown"].forEach((evt) => {
+        document.addEventListener(evt, unlockMobileAudio, { capture: true, passive: true });
+      });
 
       document.addEventListener("visibilitychange", () => {
         if (!audioCtx) return;
@@ -1447,10 +1553,21 @@
       });
       hideBtn.addEventListener("click", reseal);
 
+      enterBtn.addEventListener("click", () => {
+        unlockMobileAudio();
+        ensureAudio();
+        entryGate.classList.add("hidden");
+        cardShell.classList.remove("hidden");
+      });
+
       function loadExperience(data) {
         if (data.e) {
           eventBadgeText.textContent = data.e;
+          entryTitle.textContent = data.e;
           document.title = data.e;
+        }
+        if (data.g && data.g !== "Invité") {
+          entrySub.textContent = "Salut " + data.g + ", monte le son de ton téléphone puis appuie ci-dessous.";
         }
         titleEl.textContent = "Salut " + data.g + ",";
         subtitleEl.textContent = "Ton tirage Secret Santa est prêt.";
